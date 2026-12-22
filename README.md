@@ -2,7 +2,7 @@
 
 An end-to-end, leakage-safe machine learning pipeline and exploratory data analysis for classifying borrower creditworthiness (Good, Standard, Poor) using monthly financial, debt, and repayment-behavior snapshots.
 
-#📌 Project Overview
+# 📌 Project Overview
 
 Accurate credit risk classification helps financial marketplaces make informed loan approval decisions, manage default exposure, and deliver targeted financial recommendations. This project analyzes customer credit profiles from dataset-2.csv across repeated monthly observations and packages a production-ready preprocessing-and-classification pipeline for downstream deployment.
 
@@ -19,14 +19,14 @@ Data Integrity: 0 raw null values and 0 exact duplicate rows
 Because the classes are moderately imbalanced, Macro F1-score is used as the primary evaluation metric alongside per-class precision, recall, F1, weighted F1, and accuracy so minority tiers (Good and Poor) are weighted equally with Standard.
 
 
-#🔍 Key Analytical & Statistical InsightsStrong Delinquency Separation:
+# 🔍 Key Analytical & Statistical InsightsStrong Delinquency Separation:
 
 Payment delay increases sharply as credit quality worsens—mean Delay_from_due_date rises from 10.96 days (Good) to 19.76 days (Standard) to 29.73 days (Poor).Debt & Leverage Burden: Mean Outstanding_Debt rises from 801.26 (Good) to 1,278.42 (Standard) to 2,081.47 (Poor), and mean Debt_to_Income_Ratio more than quadruples from 0.0229 (Good) to 0.0990 (Poor).Collinearity Findings: Annual_Income and Monthly_Inhand_Salary are nearly collinear ($r = 0.9982$), while Outstanding_Debt and Delay_from_due_date show moderate-to-strong positive co-movement ($r = 0.5722$).Statistical Hypothesis Validation:One-Way ANOVA (Outstanding_Debt vs. Credit_Score): Statistically significant difference in mean debt across tiers ($p < 0.05$).Kruskal-Wallis H-Test (Delay_from_due_date vs. Credit_Score): Statistically significant difference in delay distributions across tiers ($p < 0.05$).Chi-Square Test (Credit_Mix vs. Credit_Score): Strong statistical association between credit mix and credit score tier ($p < 0.05$).
 
 
-#🛠️ Methodology & Pipeline Architecture
+# 🛠️ Methodology & Pipeline Architecture
 
-1. Data Wrangling & Feature Engineering
+## 1. Data Wrangling & Feature Engineering
    
 Standardized whitespace across categorical fields while preserving all 100,000 panel records.
 
@@ -48,7 +48,7 @@ Total_Accounts
 
 Excluded PII and identifiers (ID, Name, SSN, Customer_ID) and target columns from model features.
 
-#2. Leakage-Safe Validation Strategy
+# 2. Leakage-Safe Validation Strategy
 
 Because each customer appears across 8 monthly snapshots, a random row split would leak borrower identity between training and testing sets. To prevent this:
 
@@ -58,7 +58,7 @@ Cross-Validation & Tuning: GroupKFold inside RandomizedSearchCV optimizing f1_ma
 
 Imbalance Handling: Preserved the empirical class distribution (no SMOTE/oversampling) to maintain calibrated probability estimates and panel integrity.
 
-#3. Modeling & Preprocessing
+# 3. Modeling & Preprocessing
 
 Baseline Model: LogisticRegression pipeline with StandardScaler (numeric) and OneHotEncoder(handle_unknown="ignore") (categorical).
 
@@ -70,7 +70,7 @@ Explainability: Compatible with SHAP (TreeExplainer) for global and borrower-lev
 
 Note: dataset-2.csv is excluded from version control via .gitignore to keep the repository lightweight.
 
-#🚀 How to Run
+# 🚀 How to Run
 
 Option 1: Google Colab (Recommended)
 
@@ -82,7 +82,7 @@ Verify Notebook settings allows saving cell outputs.
 
 Run Runtime → Run all to mount Drive, execute EDA, hypothesis tests, modeling, and persist the artifact to artifacts/paisabazaar_credit_score_xgb_pipeline.joblib.
 
-#🔮 Future Work
+# 🔮 Future Work
 
 Add SHAP summary and waterfall visualizations directly into the automated reporting pipeline.
 
