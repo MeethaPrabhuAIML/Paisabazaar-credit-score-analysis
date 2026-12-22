@@ -7,8 +7,11 @@ An end-to-end, leakage-safe machine learning pipeline and exploratory data analy
 Accurate credit risk classification helps financial marketplaces make informed loan approval decisions, manage default exposure, and deliver targeted financial recommendations. This project analyzes customer credit profiles from dataset-2.csv across repeated monthly observations and packages a production-ready preprocessing-and-classification pipeline for downstream deployment.
 
 Task Type: Multi-Class Classification (Credit_Score)
+
 Dataset Scale: 100,000 rows × 28 columns
+
 Panel Structure: 12,500 unique Customer_ID records with 8 monthly snapshots (Month 1–8) per borrower
+
 Data Integrity: 0 raw null values and 0 exact duplicate rows
 
 <img width="847" height="292" alt="image" src="https://github.com/user-attachments/assets/bd6999f8-5ded-49eb-8f4e-5b0b24c0132a" />
@@ -24,14 +27,23 @@ Payment delay increases sharply as credit quality worsens—mean Delay_from_due_
 #🛠️ Methodology & Pipeline Architecture
 
 1. Data Wrangling & Feature Engineering
+   
 Standardized whitespace across categorical fields while preserving all 100,000 panel records.
+
 Added explicit anomaly and availability indicators (Age_under_18_flag, Has_Loan_Data).
+
 Decomposed Payment_Behaviour into Spending_Level and Payment_Size.
+
 Engineered zero-guarded financial burden ratios:
+
 Debt_to_Income_Ratio
+
 EMI_to_Monthly_Salary
+
 Investment_to_Salary
+
 Balance_to_Salary
+
 Total_Accounts
 
 Excluded PII and identifiers (ID, Name, SSN, Customer_ID) and target columns from model features.
@@ -39,27 +51,41 @@ Excluded PII and identifiers (ID, Name, SSN, Customer_ID) and target columns fro
 #2. Leakage-Safe Validation Strategy
 
 Because each customer appears across 8 monthly snapshots, a random row split would leak borrower identity between training and testing sets. To prevent this:
+
 Holdout Split: GroupShuffleSplit (80/20, random_state=42) grouped strictly on Customer_ID (~10,000 train customers / ~2,500 test customers).
+
 Cross-Validation & Tuning: GroupKFold inside RandomizedSearchCV optimizing f1_macro.
+
 Imbalance Handling: Preserved the empirical class distribution (no SMOTE/oversampling) to maintain calibrated probability estimates and panel integrity.
 
 #3. Modeling & Preprocessing
 
 Baseline Model: LogisticRegression pipeline with StandardScaler (numeric) and OneHotEncoder(handle_unknown="ignore") (categorical).
-Primary Model: Tuned XGBClassifier (objective="multi:softprob", tree_method="hist", with HistGradientBoostingClassifier fallback) using OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1) inside a ColumnTransformer pipeline.
+
+Primary Model: Tuned XGBClassifier (objective="multi:softprob", tree_method="hist", with HistGradientBoostingClassifier fallback) using 
+
+OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1) inside a ColumnTransformer pipeline.
+
 Explainability: Compatible with SHAP (TreeExplainer) for global and borrower-level feature attributions.
+
 Note: dataset-2.csv is excluded from version control via .gitignore to keep the repository lightweight.
 
 #🚀 How to Run
 
 Option 1: Google Colab (Recommended)
+
 Upload dataset-2.csv to a Google Drive folder named paisabazaar_credit_score/.
+
 Open Paisabazaar_Credit_Score_Analysis.ipynb in Google Colab.
+
 Verify Notebook settings allows saving cell outputs.
+
 Run Runtime → Run all to mount Drive, execute EDA, hypothesis tests, modeling, and persist the artifact to artifacts/paisabazaar_credit_score_xgb_pipeline.joblib.
 
 #🔮 Future Work
 
 Add SHAP summary and waterfall visualizations directly into the automated reporting pipeline.
+
 Monitor probability calibration (log_loss and reliability curves) alongside Macro F1.
+
 Wrap the persisted joblib artifact inside a lightweight REST API (FastAPI/Flask) or interactive scoring dashboard (Streamlit/Gradio).
