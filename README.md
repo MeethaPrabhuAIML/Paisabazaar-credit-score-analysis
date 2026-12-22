@@ -80,7 +80,12 @@ Open Paisabazaar_Credit_Score_Analysis.ipynb in Google Colab.
 
 Verify Notebook settings allows saving cell outputs.
 
-Run Runtime → Run all to mount Drive, execute EDA, hypothesis tests, modeling, and persist the artifact to artifacts/paisabazaar_credit_score_xgb_pipeline.joblib.
+Run Runtime → Run all to mount Drive, execute EDA, hypothesis tests, modeling, and persist the artifact to create_model.joblid
+
+# Model Artifact & Reproduction
+
+- **Model file:** `credit_model.joblib` (excluded from Git via `.gitignore` due to its ~93.7 MB size; not committed in the repository).
+- **How to generate it:** Run `train_model.py` (or execute `Copy_of_Sample_ML_Submission_Template.ipynb`) locally with `dataset-2.csv` in the `paisabazar/` folder to create `credit_model.joblib` for `app.py`[cite: 1, 2].
 
 # 🔮 Future Work
 
