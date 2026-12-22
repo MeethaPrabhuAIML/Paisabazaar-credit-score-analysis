@@ -1,8 +1,24 @@
+# Large dataset & heavy model artifact (keeps repo fast and under GitHub limits)
 dataset-2.csv
 *.csv
 *.parquet
+credit_model.joblib
+*.joblib
+
+# Python & virtual environments
 __pycache__/
 *.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter / Colab clutter
 .ipynb_checkpoints/
+
+# Environment secrets & OS files
 .env
+.env.*
 .DS_Store
+Thumbs.db
